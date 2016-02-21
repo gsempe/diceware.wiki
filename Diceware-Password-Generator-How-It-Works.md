@@ -1,5 +1,23 @@
 # How It Works
 Diceware password generator is a website that generates passphrases following the Diceware methodology.  
-It aims to generates passphrases, at least, as right as the ones generated with real dices but without the hassle actually get real dices.
-If you find a loophole in the passphrase process generation, please, open an issue and we will try to address it
+It aims to generates passphrases, at least, as right as the ones generated with real dices but without the hassle to actually get real dices.
+If you find a loophole in the passphrase process generation, please, open an issue and we will try to address it. 
+
+To be explained the process is divided in two parts that are the entropy gathering and then the passphrase building.
 ## The Entropy Gathering
+The entropy is gathered in two different places. First place is in the user browser, it is done in Javascript. Second place is on the backend server. It is done in Go.
+### In the user's browser
+Entropy bytes are concatenated to one another until 512 bytes are generated. You can find the method `_updateEntropyPool` that do this job [here](https://github.com/gsempe/diceware/blob/master/diceware-server/public/js/main.js#L54-L62).  
+On desktop, mouse movements are used to generate entropy bytes. The `mousemove` event is used to trigger a new entropy byte generation.  
+Each time this event occurs three data are grab: the X postion of the mouse, the Y position of the mouse and the current timestamp.  
+The 4 LSB of X and Y positions are isolated.  
+The timestamps is computed with the `Performance.now()` Javascript API to get a sub-millisecond accuracy. Then, it is multiply by 10 to take into account a tenth of millisecond. Finally the 8 LSB of the timestamp are isolated.  
+
+To compute a byte of entropy the method `_addEntropyFromMouse` that you can find [here](https://github.com/gsempe/diceware/blob/master/diceware-server/public/js/main.js#L29-L37) does the following bit operation:  
+`((x << 4) | y) ^ r`
+
+Once 512 bytes are collected they are sent to the backend.
+
+### On the backend server
+
+## Passphrase building
