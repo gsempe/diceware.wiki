@@ -1,6 +1,6 @@
 # How It Works
 [Diceware password generator](https://dicewarepwd.com/) is a website that generates passphrases following the Diceware methodology.  
-It aims to generates passphrases, at least, as right as the ones generated with real dices but without the hassle to actually get real dices.
+It aims to generate passphrases, at least, as right as the ones generated with real dices but without the hassle to actually get real dices.
 If you find a loophole in the passphrase process generation, please, open an issue and we will try to address it. 
 
 To be explained the process is divided in two parts that are the entropy gathering and then the passphrase building.
