@@ -27,9 +27,9 @@ The SHA256 is the data source for the next part, the passphrase building
 
 ## Passphrase building
 
-The 32 bytes of the SHA256 is cut into groups of 3 bits. Each group of 3 bits is used to compute a dice value ([here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L127-L142)). If the 3 bits value is 0 or 7 it is not used and the next group of 3 bits is used to compute the same dice value. It means that at least 5 groups of 3 bits are needed to compute a dictionary world number ([here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L99-L123)).
+The 32 bytes of the SHA256 is cut into groups of 3 bits. Each group of 3 bits is used to compute a dice value ([here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L127-L142)). If the 3 bits value is 0 or 7 it is not used and the next group of 3 bits is used to compute the same dice value. It means that at least 5 groups of 3 bits are needed to compute a dictionary word number ([here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L99-L123)).
 
 Once a word number is computed the corresponding word is read from the key/value database [here](https://github.com/gsempe/diceware/blob/master/diceware/db.go#L23-L36) and the word is append to the passphrase.
 
-When the passphrase length is equal to the number of world expected, the backend work is terminated.  
+When the passphrase length is equal to the number of word expected, the backend work is terminated.  
 The fresh, unique, strong and easy to remember passphrase is sent back to the client.
