@@ -1,5 +1,5 @@
 # How It Works
-Diceware password generator is a website that generates passphrases following the Diceware methodology.  
+[Diceware password generator](https://dicewarepwd.com/) is a website that generates passphrases following the Diceware methodology.  
 It aims to generates passphrases, at least, as right as the ones generated with real dices but without the hassle to actually get real dices.
 If you find a loophole in the passphrase process generation, please, open an issue and we will try to address it. 
 
@@ -19,5 +19,8 @@ To compute a byte of entropy the method `_addEntropyFromMouse` that you can find
 Once 512 bytes are collected they are sent to the backend.
 
 ### On the backend server
+Another 512 bytes of entropy is generated using `Read` method of the `crypto/rand` package: [here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L145-L153).
+
+The first 512 bytes generated on the client side and the new ones are `xor`. The result is used to generate a SHA256 in the method `hash` [here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L156-L160).
 
 ## Passphrase building
