@@ -23,4 +23,6 @@ Another 512 bytes of entropy is generated using `Read` method of the `crypto/ran
 
 The first 512 bytes generated on the client side and the new ones are `xor`. The result is used to generate a SHA256 in the method `hash` [here](https://github.com/gsempe/diceware/blob/master/diceware/diceware.go#L156-L160).
 
+The SHA256 is the data source for the next part, the passphrase building
+
 ## Passphrase building
