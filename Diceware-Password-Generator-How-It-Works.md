@@ -9,7 +9,8 @@ The entropy is gathered in two different places. First place is in the user brow
 ### In the user's browser
 Entropy bytes are concatenated to one another until 512 bytes are generated. You can find the method `_updateEntropyPool` that do this job [here](https://github.com/gsempe/diceware/blob/master/diceware-server/public/js/main.js#L54-L62).  
 On desktop, mouse movements are used to generate entropy bytes. The `mousemove` event is used to trigger a new entropy byte generation.  
-Each time this event occurs three data are grab: the X postion of the mouse, the Y position of the mouse and the current timestamp.  
+On touch devices, finger movements are used to generate entropy bytes. The `touchmove` event is used to trigger a new entropy byte generation.  
+Each time one of this event occurs three data are grab: the X position of the mouse, the Y position of the mouse and the current timestamp.  
 The 4 LSB of X and Y positions are isolated.  
 The timestamps is computed with the `Performance.now()` Javascript API to get a sub-millisecond accuracy. Then, it is multiply by 10 to take into account a tenth of millisecond. Finally the 8 LSB of the timestamp are isolated.  
 
